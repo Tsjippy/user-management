@@ -215,7 +215,7 @@ function userInfoPage($atts)
     $availableForms     = SETTINGS['enabled-forms'] ?? [];
     $userSelectRoles    = apply_filters('tsjippy-user-management-page-dropdown', $genericInfoRoles);
 
-    $tab                = str_replace('-info', '', TSJIPPY\sanitize($_GET['main-tab'])); 
+    $tab                = str_replace('-info', '', TSJIPPY\sanitize($_GET['main-tab'] ?? '')); 
 
     $postId             = SETTINGS[$tab] ?? SETTINGS[str_replace('-', '_', $tab)] ?? SETTINGS['user_' . $tab] ?? 0;
 
