@@ -540,28 +540,39 @@ function getGenericsTab($userId)
     if (!empty($accountValidity) && $accountValidity != 'unlimited' && !is_numeric($accountValidity)) {
         $removalDate     = date_create($accountValidity);
 
-        $html    .= "<div id='validity-warning' style='border: 3px solid #bd2919; padding: 10px;'>";
-        if (array_intersect($genericInfoRoles, $userRoles)) {
-            wp_enqueue_script_module('@tsjippy/user_management');
+        ob_start();
+        ?>
 
-            $html    .= "<form>";
-            $html    .= "<input type='hidden' class='no-reset' name='user-id' value='$userId'>";
-            $html    .= "This user account is only valid till " . date_format($removalDate, "d F Y");
-            $html    .= "<br><br>";
-            $html    .= "Change expiry date to";
-            $html    .= "<input type='date' name='new-expiry-date' min='$accountValidity' style='width:auto; display: initial; padding:0px; margin:0px;'>";
-            $html    .= "<br>";
-            $html    .= "<input type='checkbox' name='unlimited' value='unlimited' style='width:auto; display: initial; padding:0px; margin:0px;'>";
-            $html    .= "<label for='unlimited'> Check if the useraccount should never expire.</label>";
-            $html    .= "<br>";
-            $html    .= TSJIPPY\addSaveButton('extend_validity', 'Change validity', '', false);
-            $html    .= "</form>";
-        } else {
-            $html    .= "<p>";
-            $html    .= "Your user account will be automatically deactivated on " . date_format($removalDate, "d F Y") . " . ";
-            $html    .= "</p>";
-        }
-        $html    .= "</div>";
+        <div id='validity-warning' style='border: 3px solid #bd2919; padding: 10px;'>
+            <?php
+            if (array_intersect($genericInfoRoles, $userRoles)) {
+                wp_enqueue_script_module('@tsjippy/user_management');
+
+                ?>
+                <form>
+                    <input type="hidden" class="no-reset" name="user-id" value="<?php echo esc_attr($userId); ?>">
+                    This user account is only valid till <?php echo esc_html(date_format($removalDate, 'd F Y')); ?>
+                    <br><br>
+                    Change expiry date to
+                    <input type="date" name="new-expiry-date" min="<?php echo esc_attr($accountValidity); ?>" style="width:auto; display: initial; padding:0px; margin:0px;">
+                    <br>
+                    <input type="checkbox" name="unlimited" value="unlimited" style="width:auto; display: initial; padding:0px; margin:0px;">
+                    <label for="unlimited"> Check if the useraccount should never expire.</label>
+                    <br>
+                    <?php echo TSJIPPY\addSaveButton('extend_validity', 'Change validity', '', false); ?>
+                </form>
+            <?php
+            } else {
+                ?>
+                <p>
+                    Your user account will be automatically deactivated on "<?php echo esc_html(date_format($removalDate, 'd F Y')); ?>".
+                </p>
+                <?php
+            }
+        ?>
+        </div>
+        <?php
+        $html    .= ob_get_clean();
     }
 
     $form    = apply_filters('tsjippy-user-management-generics-form', '', $userId);
@@ -575,9 +586,9 @@ function getGenericsTab($userId)
 
         $postId = SETTINGS[$slug];
 
-        $html    .= addFormControls($postId, 'generics');
+        $html  .= addFormControls($postId, 'generics');
         
-        $forms  = new TSJIPPY\FORMS\Forms(postId: $postId);
+        $forms  = new TSJIPPY\FORMS\Forms(postId: $postId, userId: $userId);
         $html    .= $forms->showForm(false);
     } else {
         $html    .= $form;
