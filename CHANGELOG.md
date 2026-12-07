@@ -7,6 +7,7 @@
 
 ### Fixed
 - tab bug
+- show other user generics
 
 ### Updated
 
