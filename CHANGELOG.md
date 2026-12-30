@@ -5,6 +5,7 @@
 
 ### Changed
 - author uri
+- js update
 
 ### Fixed
 
