@@ -34,6 +34,18 @@ class AdminMenu extends TSJIPPY\ADMIN\SubAdminMenu
      */
     public function settings($parent)
     {
+        foreach(['account_page', "user-edit-page", 'account-create-page', 'pending-users-page'] as $key){
+            addElement(
+                'input', 
+                $parent, 
+                [
+                    'type' => 'hidden',
+                    "name" => $key,
+                    "value" => $this->settings[$key] ?? "",
+                ]
+            );
+        }
+        
         $label  = addElement('label', $parent, [], 'Enable temporary user accounts');
 
         addElement(
