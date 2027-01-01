@@ -35,6 +35,7 @@ define(__NAMESPACE__ . '\PLUGIN', plugin_basename(__FILE__));
 define(__NAMESPACE__ . '\PLUGINPATH', __DIR__ . '/');
 define(__NAMESPACE__ . '\PLUGINVERSION', get_plugin_data(__FILE__, false, false)['Version']);
 define(__NAMESPACE__ . '\PLUGINSLUG', str_replace('tsjippy-', '', basename(__FILE__, '.php')));
+/** @const SETTINGS */
 define(__NAMESPACE__ . '\SETTINGS', get_option('tsjippy_user-management_settings', []));
 
 // run right before activation
@@ -108,21 +109,21 @@ function createDefaultPages($returnKey=''){
     $settings    = SETTINGS;
 
     // Create account page
-    if(!isset($settings['account_page'])){
+    if(!isset($settings['account_page']) || !get_post($settings['account_page'])){
         $settings['account_page']           = TSJIPPY\ADMIN\createDefaultPage('Account', 'tsjippy_user-info currentuser=true]');
     }
 
-    if(!isset($settings['user-edit-page'])){
+    if(!isset($settings['user-edit-page']) || !get_post($settings['user-edit-page'])){
         // Create user edit page
         $settings['user-edit-page']         = TSJIPPY\ADMIN\createDefaultPage('Edit users', '[tsjippy_user-info]');
     }
 
-    if(!isset($settings['account-create-page'])){
+    if(!isset($settings['account-create-page']) || !get_post($settings['account-create-page'])){
         // Create user create page
         $settings['account-create-page']    = TSJIPPY\ADMIN\createDefaultPage('Add user account', '[tsjippy_create_user_account]');
     }
 
-    if(!isset($settings['pending-users-page'])){
+    if(!isset($settings['pending-users-page']) || !get_post($settings['pending-users-page'])){
         // Create pending users page
         $settings['pending-users-page']     = TSJIPPY\ADMIN\createDefaultPage('Pending user accounts', '<!-- wp:tsjippy-user-management/pending-user-accounts /-->');
     }
