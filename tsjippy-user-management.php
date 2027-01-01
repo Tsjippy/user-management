@@ -35,7 +35,6 @@ define(__NAMESPACE__ . '\PLUGIN', plugin_basename(__FILE__));
 define(__NAMESPACE__ . '\PLUGINPATH', __DIR__ . '/');
 define(__NAMESPACE__ . '\PLUGINVERSION', get_plugin_data(__FILE__, false, false)['Version']);
 define(__NAMESPACE__ . '\PLUGINSLUG', str_replace('tsjippy-', '', basename(__FILE__, '.php')));
-/** @const SETTINGS */
 define(__NAMESPACE__ . '\SETTINGS', get_option('tsjippy_user-management_settings', []));
 
 // run right before activation
